@@ -1,0 +1,90 @@
+.page { max-width: 1200px; }
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.title { font-size: 1.5rem; font-weight: 700; color: #1E293B; }
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.chartsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.chartCard {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.5rem;
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+
+.chartTitle { font-size: 1rem; font-weight: 600; color: #1E293B; margin-bottom: 1.25rem; }
+
+.pieWrapper { max-width: 280px; margin: 0 auto; }
+
+.fullWidth { grid-column: 1 / -1; }
+
+.emptyState {
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.875rem;
+  color: #64748B;
+  text-align: center;
+}
+
+.emptyState p { margin: 0; }
+
+.facilityList { display: flex; flex-direction: column; gap: 0.625rem; }
+
+.facilityItem {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.75rem;
+  background: #F8FAFC;
+  border-radius: 8px;
+}
+
+.facilityRank {
+  width: 28px;
+  height: 28px;
+  background: linear-gradient(135deg, #22C55E, #2563EB);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.facilityName { flex: 1; font-weight: 500; font-size: 0.875rem; color: #1E293B; }
+.facilityCount { font-size: 0.8rem; color: #64748B; }
+
+.metric {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid #E2E8F0;
+  font-size: 0.925rem;
+  color: #1E293B;
+}

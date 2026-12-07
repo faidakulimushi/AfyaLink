@@ -1,0 +1,119 @@
+.page {
+  max-width: 1150px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.header h1 { color: #1E293B; font-size: 1.5rem; margin: 0 0 0.35rem; }
+.header p, .formHint { color: #64748B; margin: 0; }
+
+.search {
+  color: #475569;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  max-width: 600px;
+  font-size: 0.85rem;
+}
+
+.patientList { display: grid; gap: 1rem; }
+
+.patientCard,
+.form,
+.empty {
+  background: #fff;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 1.25rem;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.cardHeader h2 { color: #1E293B; font-size: 1.1rem; margin: 0; }
+.patientId { color: #64748B; font-size: 0.75rem; overflow-wrap: anywhere; margin: 0.35rem 0 0; }
+.status { color: #166534; background: #DCFCE7; border-radius: 999px; padding: 0.3rem 0.7rem; font-size: 0.75rem; }
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.summary > div { min-width: 0; }
+.summary dt { color: #64748B; font-size: 0.78rem; margin-bottom: 0.25rem; }
+.summary dd { color: #1E293B; font-size: 0.9rem; margin: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+
+.tasks,
+.lastHandover {
+  border-top: 1px solid #E2E8F0;
+  padding-top: 0.85rem;
+  margin-top: 0.85rem;
+}
+
+.tasks h3 { color: #334155; font-size: 0.9rem; margin: 0 0 0.4rem; }
+.tasks p, .tasks ul, .lastHandover p { color: #475569; font-size: 0.85rem; margin: 0.3rem 0; }
+.tasks ul { padding-left: 1.2rem; }
+.lastHandover strong { color: #334155; font-size: 0.82rem; }
+.lastHandover small { color: #64748B; }
+
+.actions,
+.formActions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+
+.empty { color: #64748B; }
+.error { color: #B91C1C; background: #FEF2F2; border: 1px solid #FECACA; border-radius: 8px; padding: 0.75rem 1rem; }
+.success { color: #166534; background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: 8px; padding: 0.75rem 1rem; }
+
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  overflow-y: auto;
+  background: rgba(15, 23, 42, 0.55);
+}
+
+.form {
+  width: min(100%, 650px);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.2);
+}
+
+.form h2 { color: #1E293B; font-size: 1.1rem; margin: 0; }
+.form label { color: #334155; display: flex; flex-direction: column; gap: 0.4rem; font-size: 0.85rem; }
+.dateFields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; }
+
+@media (max-width: 600px) {
+  .patientCard, .form { padding: 1rem; }
+  .dateFields { grid-template-columns: 1fr; }
+  .actions { justify-content: stretch; }
+  .actions > * { flex: 1 1 100%; text-align: center; }
+}

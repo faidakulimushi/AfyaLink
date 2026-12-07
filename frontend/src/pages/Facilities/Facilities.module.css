@@ -1,0 +1,23 @@
+.page { max-width: 1200px; }
+.header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+.title { color: #1E293B; font-size: 1.5rem; font-weight: 700; margin-bottom: 0.25rem; }
+.subtitle { color: #64748B; font-size: 0.875rem; }
+.actions, .rowActions { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.formCard { background: #fff; border: 1px solid #E2E8F0; border-radius: 12px; padding: 1.25rem; margin-bottom: 1.5rem; }
+.formCard h2 { color: #1E293B; font-size: 1.05rem; margin-bottom: 1rem; }
+.formGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; }
+.formGrid label { display: grid; gap: 0.4rem; color: #475569; font-size: 0.8rem; font-weight: 600; }
+.formActions { display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.25rem; }
+.tableWrapper { overflow-x: auto; background: #fff; border: 1px solid #E2E8F0; border-radius: 12px; }
+.table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+.table th { background: #F8FAFC; color: #64748B; font-size: 0.75rem; padding: 0.8rem 1rem; text-align: left; text-transform: uppercase; }
+.table td { border-top: 1px solid #F1F5F9; color: #1E293B; padding: 0.8rem 1rem; vertical-align: middle; }
+.capitalize { text-transform: capitalize; }
+.defaultTag { margin-left: 0.5rem; border-radius: 9999px; background: #DBEAFE; color: #1D4ED8; padding: 0.15rem 0.5rem; font-size: 0.7rem; }
+.status { border-radius: 9999px; padding: 0.2rem 0.6rem; font-size: 0.75rem; text-transform: capitalize; }
+.active { background: #DCFCE7; color: #15803D; }
+.suspended, .deactivated { background: #FEE2E2; color: #B91C1C; }
+.empty { display: grid; justify-items: center; gap: 0.75rem; padding: 3rem; background: #fff; color: #64748B; border: 1px solid #E2E8F0; border-radius: 12px; }
+.messageError, .messageSuccess { border-radius: 8px; padding: 0.75rem 1rem; margin-bottom: 1rem; font-size: 0.875rem; }
+.messageError { background: #FEF2F2; color: #B91C1C; }
+.messageSuccess { background: #F0FDF4; color: #15803D; }

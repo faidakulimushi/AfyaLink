@@ -1,0 +1,56 @@
+.card {
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid #E2E8F0;
+  border-left: 4px solid #E2E8F0;
+  padding: 1.25rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  transition: box-shadow 0.2s;
+}
+
+.card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+
+.card.critical { border-left-color: #DC2626; }
+.card.high     { border-left-color: #EA580C; }
+.card.medium   { border-left-color: #CA8A04; }
+.card.low      { border-left-color: #16A34A; }
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.875rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.priority { display: flex; gap: 0.5rem; align-items: center; }
+
+.time { font-size: 0.75rem; color: #94A3B8; }
+
+.body { margin-bottom: 1rem; }
+
+.patientName { font-size: 1rem; font-weight: 600; color: #1E293B; margin-bottom: 0.25rem; }
+
+.location { font-size: 0.8rem; color: #64748B; margin-bottom: 0.5rem; }
+
+.symptoms {
+  font-size: 0.85rem;
+  color: #475569;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid #F1F5F9;
+  padding-top: 0.875rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.reporter { font-size: 0.75rem; color: #94A3B8; }

@@ -1,0 +1,136 @@
+.container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #EFF6FF 0%, #F0FDF4 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 2.5rem;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #64748B;
+  text-decoration: none;
+  margin-bottom: 1.5rem;
+  transition: color 0.2s ease;
+}
+
+.backLink:hover {
+  color: #2563EB;
+}
+
+.brand {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.logoBox {
+  width: auto;
+  height: auto;
+  background: transparent;
+  border-radius: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 0.875rem;
+  box-shadow: none;
+}
+
+.logoEmoji { font-size: 2rem; }
+
+.logoBoxImage {
+  width: 200px;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  border-radius: 0;
+}
+
+.brandName {
+  font-size: 1.75rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #22C55E, #2563EB);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.tagline { font-size: 0.8rem; color: #64748B; margin-top: 0.25rem; }
+
+.title { font-size: 1.375rem; font-weight: 700; color: #1E293B; margin-bottom: 0.25rem; }
+
+.subtitle { font-size: 0.875rem; color: #64748B; margin-bottom: 1.75rem; }
+
+.inputWrapper { position: relative; }
+
+.inputIcon {
+  position: absolute;
+  left: 0.875rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #94A3B8;
+  pointer-events: none;
+}
+
+.inputWithIcon { padding-left: 2.5rem !important; }
+.inputWithAction { padding-right: 2.75rem !important; }
+
+.eyeBtn {
+  position: absolute;
+  right: 0.875rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #94A3B8;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.submitBtn {
+  justify-content: center;
+  width: 100%;
+  padding: 0.875rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 10px;
+}
+
+.demoBox {
+  margin-top: 2rem;
+  padding: 1rem;
+  background: #F8FAFC;
+  border-radius: 10px;
+  border: 1px solid #E2E8F0;
+}
+
+.demoTitle {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #64748B;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.625rem;
+}
+
+.demoGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.375rem;
+  font-size: 0.75rem;
+  color: #475569;
+}

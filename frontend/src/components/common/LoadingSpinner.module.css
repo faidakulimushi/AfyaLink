@@ -1,0 +1,19 @@
+.spinner {
+  border-radius: 50%;
+  border: 3px solid #E2E8F0;
+  border-top-color: #2563EB;
+  animation: spin 0.7s linear infinite;
+}
+
+.sm { width: 20px; height: 20px; }
+.md { width: 36px; height: 36px; }
+.lg { width: 56px; height: 56px; border-width: 4px; }
+
+.fullPage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }

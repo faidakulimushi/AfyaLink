@@ -1,0 +1,279 @@
+.publicPage {
+  min-height: 100vh;
+  padding: 0 1.5rem 2rem;
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+.publicHeader {
+  max-width: 1160px;
+  min-height: 76px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.brand {
+  color: #14532d;
+  font-size: 1.25rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.publicNav { display: flex; gap: 1.25rem; }
+.publicNav a { color: #475569; font-size: 0.9rem; text-decoration: none; }
+.publicNav a:hover { color: #15803d; }
+
+.hero {
+  max-width: 780px;
+  margin: 3rem auto 2.5rem;
+  text-align: center;
+}
+
+.heroIcon,
+.donateIcon {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 0.75rem;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  color: #15803d;
+  background: #dcfce7;
+}
+
+.eyebrow {
+  color: #15803d;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  margin: 0.5rem 0;
+  font-size: clamp(2rem, 5vw, 3rem);
+  letter-spacing: -0.04em;
+}
+
+.hero > p:last-child { color: #64748b; line-height: 1.65; }
+.campaignSection { max-width: 1160px; margin: 0 auto; }
+.sectionHeading { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; }
+.sectionHeading h2 { margin: 0 0 0.35rem; font-size: 1.35rem; }
+.sectionHeading p { margin: 0; color: #64748b; font-size: 0.9rem; }
+.campaignSearch { display: flex; flex-direction: column; gap: 0.35rem; width: min(100%, 360px); color: #334155; font-size: 0.78rem; font-weight: 600; }
+.campaignSearch input { width: 100%; min-height: 42px; box-sizing: border-box; border: 1px solid #cbd5e1; border-radius: 7px; padding: 0.6rem 0.7rem; background: #fff; color: #0f172a; font: inherit; font-weight: 400; }
+.campaignSearch input:focus { outline: 2px solid #86efac; outline-offset: 1px; }
+
+.campaignGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 1.1rem;
+}
+
+.campaignCard,
+.progressCard,
+.donatePanel,
+.empty,
+.resultCard,
+.adminSection,
+.summaryCard {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+}
+
+.campaignCard { padding: 1.25rem; display: flex; flex-direction: column; min-height: 320px; }
+.cardTop { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; color: #64748b; font-size: 0.75rem; }
+.verified { display: inline-flex; align-items: center; gap: 0.3rem; color: #15803d; font-size: 0.8rem; font-weight: 700; }
+.campaignCard h3 { margin: 1rem 0 0.3rem; font-size: 1.1rem; }
+.patientName { margin: 0; color: #475569; font-size: 0.9rem; }
+.condition { margin: 0.6rem 0 0; color: #334155; font-weight: 600; }
+.storyPreview { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; color: #64748b; font-size: 0.88rem; line-height: 1.5; }
+.progressTrack { width: 100%; height: 9px; margin: 1.1rem 0 0.55rem; overflow: hidden; border-radius: 99px; background: #e2e8f0; }
+.progressTrack span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #16a34a, #22c55e); }
+.amountRow { display: flex; justify-content: space-between; gap: 0.5rem; color: #475569; font-size: 0.82rem; }
+.amountRow strong { color: #166534; }
+.goal { margin: 0.4rem 0 1rem; color: #64748b; font-size: 0.82rem; }
+.primaryLink,
+.primaryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.7rem 1rem;
+  border: 0;
+  border-radius: 8px;
+  background: #15803d;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+.campaignCard .primaryLink { margin-top: auto; }
+.loadMoreCampaigns { display: block; margin: 1.25rem auto 0; padding: 0.7rem 1rem; border: 1px solid #15803d; border-radius: 8px; background: #fff; color: #15803d; cursor: pointer; font: inherit; font-size: 0.9rem; font-weight: 700; }
+.loadMoreCampaigns:hover { background: #f0fdf4; }
+.loadMoreCampaigns:disabled { cursor: wait; opacity: 0.7; }
+.primaryLink:hover,
+.primaryButton:hover { background: #166534; }
+.primaryButton:disabled { cursor: wait; opacity: 0.7; }
+
+.empty,
+.notice,
+.error,
+.success,
+.pendingNotice { padding: 1rem; border-radius: 10px; }
+.empty { padding: 2rem; color: #64748b; text-align: center; }
+.empty h3,
+.empty h2 { margin: 0.6rem 0; color: #1e293b; }
+.notice { background: #f1f5f9; color: #475569; }
+.error { background: #fef2f2; color: #b91c1c; }
+.success { background: #f0fdf4; color: #166534; }
+.pendingNotice { display: flex; flex-direction: column; gap: 0.35rem; background: #fffbeb; color: #92400e; }
+
+.detailLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 360px);
+  gap: 2rem;
+  max-width: 1160px;
+  margin: 2rem auto;
+}
+
+.detailMain h1 { margin: 0.8rem 0 0.4rem; font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -0.035em; }
+.backLink { display: inline-flex; align-items: center; gap: 0.35rem; margin-bottom: 1.2rem; color: #475569; text-decoration: none; }
+.story { margin: 1.5rem 0; color: #334155; line-height: 1.75; white-space: pre-wrap; overflow-wrap: anywhere; }
+.story h2 { color: #0f172a; font-size: 1.1rem; }
+.progressCard { margin: 1.5rem 0; padding: 1.15rem; }
+.progressCard .progressTrack { margin-top: 0; }
+.privacyNote { display: flex; align-items: center; gap: 0.4rem; color: #64748b; font-size: 0.82rem; }
+.donatePanel { align-self: start; padding: 1.35rem; }
+.donatePanel .donateIcon { margin-left: 0; }
+.donatePanel h2 { margin: 0.6rem 0; font-size: 1.2rem; }
+.donatePanel > p { color: #64748b; font-size: 0.85rem; line-height: 1.5; }
+.form { display: flex; flex-direction: column; gap: 0.85rem; margin-top: 1.2rem; }
+.form label,
+.adminForm > label { display: flex; flex-direction: column; gap: 0.4rem; color: #334155; font-size: 0.85rem; font-weight: 600; }
+.form input,
+.form select,
+.adminForm input,
+.adminForm select,
+.adminForm textarea {
+  width: 100%;
+  min-height: 42px;
+  box-sizing: border-box;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  padding: 0.6rem 0.7rem;
+  background: #fff;
+  color: #0f172a;
+  font: inherit;
+}
+.form small { display: flex; align-items: center; gap: 0.3rem; color: #64748b; line-height: 1.4; }
+.loginPrompt { margin-top: 1rem; }
+.loginPrompt p { color: #64748b; font-size: 0.9rem; line-height: 1.5; }
+.historyLink { display: block; margin-top: 1rem; color: #166534; font-size: 0.85rem; text-align: center; }
+.success { display: flex; flex-direction: column; gap: 0.3rem; margin: 1rem 0; overflow-wrap: anywhere; }
+
+.publicFooter { max-width: 1160px; margin: 3rem auto 0; padding-top: 1rem; border-top: 1px solid #e2e8f0; color: #94a3b8; font-size: 0.8rem; text-align: center; }
+.privatePage { display: flex; flex-direction: column; gap: 1.25rem; max-width: 1200px; margin: 0 auto; }
+.privateHeading { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.privateHeading h1 { margin: 0 0 0.3rem; color: #1e293b; font-size: 1.6rem; }
+.privateHeading p { margin: 0; color: #64748b; font-size: 0.9rem; }
+.secondaryLink,
+.secondaryButton,
+.dangerButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #fff;
+  color: #334155;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.dangerButton { border-color: #fecaca; color: #b91c1c; }
+.summaryGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.85rem; }
+.summaryCard { display: flex; flex-direction: column; gap: 0.45rem; padding: 1rem; }
+.summaryCard span { color: #64748b; font-size: 0.82rem; }
+.summaryCard strong { color: #166534; font-size: 1.25rem; }
+.adminSection { padding: 1.25rem; }
+.adminSection h2 { margin: 0 0 0.8rem; color: #1e293b; font-size: 1.15rem; }
+.formHint { color: #64748b; font-size: 0.85rem; }
+.adminForm { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; }
+.fullWidth { grid-column: 1 / -1; }
+.adminForm textarea { resize: vertical; }
+.consentFieldset { display: flex; flex-wrap: wrap; gap: 1rem; border: 1px solid #cbd5e1; border-radius: 8px; padding: 0.8rem; }
+.consentFieldset legend { padding: 0 0.4rem; color: #334155; font-size: 0.85rem; font-weight: 700; }
+.checkLabel { display: flex; align-items: flex-start; gap: 0.5rem; color: #334155; font-size: 0.85rem; }
+.checkLabel input { width: auto; min-height: auto; margin-top: 0.15rem; }
+.consentConfirmation { display: flex; flex-direction: column; align-items: flex-start; gap: 0.4rem; }
+.validationError { margin: 0; color: #b91c1c; font-size: 0.82rem; }
+.formActions { display: flex; justify-content: flex-end; }
+.campaignSelector { display: flex; flex-direction: column; gap: 0.4rem; width: min(100%, 520px); margin: 0 0 1rem; color: #334155; font-size: 0.85rem; font-weight: 600; }
+.campaignSelector select,
+.payoutForm input,
+.payoutForm select,
+.payoutForm textarea { width: 100%; min-height: 42px; box-sizing: border-box; border: 1px solid #cbd5e1; border-radius: 7px; padding: 0.6rem 0.7rem; background: #fff; color: #0f172a; font: inherit; }
+.payoutForms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
+.payoutForm { display: flex; flex-direction: column; align-items: stretch; gap: 0.8rem; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1rem; }
+.payoutForm h3 { margin: 0; color: #1e293b; font-size: 1rem; }
+.payoutForm > label:not(.checkLabel) { display: flex; flex-direction: column; gap: 0.4rem; color: #334155; font-size: 0.85rem; font-weight: 600; }
+.payoutForm .checkLabel input { width: auto; min-height: auto; padding: 0; }
+.payoutForm textarea { resize: vertical; }
+.subsectionHeading { margin: 1.4rem 0 0.75rem; color: #1e293b; font-size: 1rem; }
+.adminCampaigns { display: flex; flex-direction: column; gap: 0.75rem; }
+.adminCampaign { display: flex; justify-content: space-between; gap: 1rem; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1rem; }
+.adminCampaign h3 { margin: 0 0 0.35rem; }
+.adminCampaign p { margin: 0.25rem 0; color: #64748b; font-size: 0.82rem; }
+.reviewActions { display: flex; flex-direction: column; gap: 0.45rem; flex-shrink: 0; }
+.tableWrap { overflow-x: auto; border: 1px solid #e2e8f0; border-radius: 10px; background: #fff; }
+.table { width: 100%; border-collapse: collapse; min-width: 720px; text-align: left; }
+.table th,
+.table td { padding: 0.75rem; border-bottom: 1px solid #e2e8f0; color: #334155; font-size: 0.82rem; white-space: nowrap; }
+.table th { background: #f8fafc; color: #64748b; font-weight: 700; }
+.status { display: inline-block; border-radius: 99px; padding: 0.2rem 0.55rem; font-size: 0.72rem; font-weight: 700; text-transform: capitalize; }
+.pending { color: #92400e; background: #fef3c7; }
+.successful { color: #166534; background: #dcfce7; }
+.failed { color: #991b1b; background: #fee2e2; }
+
+.resultPage { min-height: 100vh; display: grid; place-items: center; padding: 1.25rem; background: #f8fafc; }
+.resultCard { width: min(100%, 520px); padding: 2rem; text-align: center; }
+.resultCard h1 { margin: 1rem 0 0.5rem; font-size: 1.5rem; }
+.resultCard > p { color: #64748b; line-height: 1.6; }
+.reference { overflow-wrap: anywhere; }
+.resultActions { display: flex; justify-content: center; gap: 0.7rem; flex-wrap: wrap; margin-top: 1.25rem; }
+.successIcon { color: #16a34a; }
+.failureIcon { color: #dc2626; }
+.pendingIcon { color: #d97706; }
+
+@media (max-width: 760px) {
+  .publicPage { padding: 0 1rem 1.5rem; }
+  .sectionHeading { align-items: stretch; flex-direction: column; }
+  .campaignSearch { width: 100%; }
+  .detailLayout { grid-template-columns: 1fr; gap: 1rem; }
+  .donatePanel { order: -1; }
+  .adminForm { grid-template-columns: 1fr; }
+  .payoutForms { grid-template-columns: 1fr; }
+  .fullWidth { grid-column: auto; }
+  .adminCampaign { flex-direction: column; }
+  .reviewActions { flex-direction: row; flex-wrap: wrap; }
+}
+
+@media (max-width: 480px) {
+  .publicHeader { min-height: 64px; }
+  .publicNav { gap: 0.75rem; }
+  .publicNav a { font-size: 0.8rem; }
+  .hero { margin: 2rem auto; }
+  .resultCard { padding: 1.25rem; }
+}

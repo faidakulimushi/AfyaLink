@@ -1,0 +1,38 @@
+{
+  "name": "afyalink-backend",
+  "version": "1.0.0",
+  "description": "AfyaLink Backend API - Emergency Healthcare Alert System",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "test": "jest --coverage",
+    "migrate:facilities": "node scripts/migrate-facilities.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "express-rate-limit": "^7.1.5",
+    "express-validator": "^7.0.1",
+    "helmet": "^7.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.24.12",
+    "morgan": "^1.12.1",
+    "nodemailer": "^10.6.4",
+    "stripe": "^23.2.0",
+    "winston": "^3.11.0"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "nodemon": "^3.0.2",
+    "supertest": "^6.3.3"
+  },
+  "overrides": {
+    "qs": "^6.17.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
