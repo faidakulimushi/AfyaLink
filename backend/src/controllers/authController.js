@@ -12,7 +12,8 @@ const generateToken = (id) => {
 // @access Public
 const register = async (req, res, next) => {
   try {
-    const { fullName, email, password } = req.body;
+    const { fullName, password } = req.body;
+    const email = req.body.email?.trim().toLowerCase();
 
     const existingUser = await User.findOne({ email });
     if (existingUser) {
@@ -54,7 +55,8 @@ const register = async (req, res, next) => {
 // @access Public
 const login = async (req, res, next) => {
   try {
-    const { email, password } = req.body;
+    const email = req.body.email?.trim().toLowerCase();
+    const { password } = req.body;
 
     const user = await User.findOne({ email }).select('+password');
     if (!user) {

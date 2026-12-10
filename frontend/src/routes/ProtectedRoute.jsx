@@ -36,7 +36,8 @@ const ProtectedRoute = ({ roles, allowedEmailsByRole }) => {
 
   const allowedEmails = user && allowedEmailsByRole?.[user.role];
   if (allowedEmails && !allowedEmails.includes(user.email?.trim().toLowerCase())) {
-    return <Navigate to={ROLE_HOME[user.role] || '/emergency'} replace />;
+    const home = user.role === 'super_admin' ? '/emergency' : ROLE_HOME[user.role] || '/emergency';
+    return <Navigate to={home} replace />;
   }
 
   return (

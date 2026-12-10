@@ -12,7 +12,8 @@ export const ROLES = {
   LABORATORY_TECHNICIAN: 'laboratory_technician',
 };
 
-export const DASHBOARD_ADMIN_EMAIL = 'faidakulimushi431@gmail.com';
+export const DASHBOARD_ADMIN_EMAIL =
+  import.meta.env.VITE_DASHBOARD_ADMIN_EMAIL?.trim().toLowerCase() || '';
 
 export const ROLE_LABELS = {
   refugee: 'Refugee',

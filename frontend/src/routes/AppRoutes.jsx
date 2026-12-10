@@ -40,7 +40,9 @@ const ALL_ROLES = [
 const STAFF_ROLES = ALL_ROLES.filter((role) => role !== 'refugee');
 const CLINICAL_ROLES = STAFF_ROLES.filter((role) => role !== 'receptionist');
 const ADMIN_ROLES = ['super_admin', 'facility_admin'];
-const MAIN_ADMIN_EMAILS = { super_admin: [DASHBOARD_ADMIN_EMAIL] };
+const MAIN_ADMIN_EMAILS = DASHBOARD_ADMIN_EMAIL
+  ? { super_admin: [DASHBOARD_ADMIN_EMAIL] }
+  : {};
 
 const AppRoutes = () => (
   <Routes>

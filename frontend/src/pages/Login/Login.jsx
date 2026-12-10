@@ -7,7 +7,7 @@ import styles from './Login.module.css';
 import Logo from '../../components/common/Logo';
 
 const ROLE_HOME = {
-  admin: '/dashboard',
+  admin: '/emergency',
   super_admin: '/dashboard',
   facility_admin: '/dashboard',
   doctor: '/emergency',
@@ -67,6 +67,7 @@ const Login = () => {
                 className={`form-control ${styles.inputWithIcon}`}
                 placeholder="you@example.com"
                 {...register('email', {
+                  setValueAs: (value) => value.trim().toLowerCase(),
                   required: 'Email is required',
                   pattern: { value: /^\S+@\S+\.\S+$/, message: 'Invalid email' },
                 })}

@@ -37,3 +37,4 @@ coverage/
 
 # Local destructive test utility; contains hard-coded test credentials
 /backend/reset-users.js
+.vercel

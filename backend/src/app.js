@@ -4,9 +4,11 @@ const cors = require('cors');
 const helmet = require('helmet');
 const morgan = require('morgan');
 const rateLimit = require('express-rate-limit');
+const mongoose = require('mongoose');
 
 const errorHandler = require('./middleware/errorHandler');
 const logger = require('./utils/logger');
+const connectDB = require('./config/database');
 
 // Route imports
 const authRoutes = require('./routes/auth');
@@ -82,6 +84,33 @@ if (process.env.NODE_ENV !== 'test') {
 // Health check
 app.get('/health', (req, res) => {
   res.json({ success: true, message: 'AfyaLink API is running.', timestamp: new Date() });
+});
+
+app.get('/api/health', async (req, res) => {
+  let connection;
+
+  try {
+    connection = await connectDB();
+  } catch {
+    return res.status(503).json({
+      success: false,
+      apiStatus: 'ok',
+      databaseConnected: false,
+      databaseName: 'afyalink',
+      timestamp: new Date(),
+    });
+  }
+
+  const database = connection.connection || mongoose.connection;
+  const databaseConnected = database.readyState === 1;
+
+  return res.status(databaseConnected ? 200 : 503).json({
+    success: databaseConnected,
+    apiStatus: 'ok',
+    databaseConnected,
+    databaseName: database.name || 'afyalink',
+    timestamp: new Date(),
+  });
 });
 
 // API Routes

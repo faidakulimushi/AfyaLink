@@ -7,6 +7,7 @@
     "start": "node src/server.js",
     "dev": "nodemon src/server.js",
     "test": "jest --coverage",
+    "bootstrap:admin": "node scripts/bootstrap-admin.js",
     "migrate:facilities": "node scripts/migrate-facilities.js"
   },
   "dependencies": {

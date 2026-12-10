@@ -11,6 +11,20 @@ const initialState = {
   isLoading: true,
 };
 
+const getAuthErrorMessage = (error, fallback) => {
+  if (error.response?.data?.message) return error.response.data.message;
+  if (error.code === 'ERR_API_CONFIG' || error.code === 'ERR_AUTH_RESPONSE') {
+    return error.message;
+  }
+  if (error.response?.status === 404) {
+    return 'Authentication endpoint not found. Check the deployed API route.';
+  }
+  if (error.code === 'ERR_NETWORK') {
+    return 'Cannot reach AfyaLink API. Check the Vercel deployment and API/database configuration.';
+  }
+  return fallback;
+};
+
 const authReducer = (state, action) => {
   switch (action.type) {
     case 'AUTH_LOADING':
@@ -59,7 +73,10 @@ export const AuthProvider = ({ children }) => {
   const login = useCallback(async (credentials) => {
     dispatch({ type: 'AUTH_LOADING' });
     try {
-      const { token, user } = await authService.login(credentials);
+      const { token, user } = await authService.login({
+        ...credentials,
+        email: credentials.email?.trim().toLowerCase(),
+      });
       localStorage.setItem('afyalink_token', token);
       dispatch({ type: 'AUTH_SUCCESS', payload: { user, token } });
       toast.success(`Welcome back, ${user.fullName.split(' ')[0]}!`);
@@ -67,7 +84,7 @@ export const AuthProvider = ({ children }) => {
     } catch (err) {
       localStorage.removeItem('afyalink_token');
       dispatch({ type: 'AUTH_FAILURE' });
-      const message = err.response?.data?.message || 'Login failed.';
+      const message = getAuthErrorMessage(err, 'Unable to sign in. Please try again.');
       toast.error(message);
       return { success: false, message };
     }
@@ -81,7 +98,7 @@ export const AuthProvider = ({ children }) => {
       toast.success('Registration successful!');
       return { success: true, user };
     } catch (err) {
-      const message = err.response?.data?.message || 'Registration failed.';
+      const message = getAuthErrorMessage(err, 'Registration failed.');
       toast.error(message);
       return { success: false, message };
     }
