@@ -18,7 +18,7 @@ const validate = (req, res, next) => {
 const authValidators = {
   register: [
     body('fullName').trim().notEmpty().withMessage('Full name is required'),
-    body('email').isEmail().normalizeEmail().withMessage('Valid email required'),
+    body('email').trim().isEmail().normalizeEmail().withMessage('Valid email required'),
     body('password')
       .isLength({ min: 3 })
       .withMessage('Password must be at least 3 characters'),
@@ -26,7 +26,7 @@ const authValidators = {
     validate,
   ],
   login: [
-    body('email').isEmail().normalizeEmail().withMessage('Valid email required'),
+    body('email').trim().isEmail().normalizeEmail().withMessage('Valid email required'),
     body('password').isLength({ min: 3 }).withMessage('Password must be at least 3 characters'),
     validate,
   ],
