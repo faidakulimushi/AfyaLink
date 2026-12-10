@@ -1,4 +1,32 @@
+const fs = require('fs');
+const path = require('path');
 const winston = require('winston');
+
+const isServerlessProduction = process.env.NODE_ENV === 'production'
+  || Boolean(process.env.VERCEL);
+const logsDirectory = path.resolve(__dirname, '../../logs');
+
+const transports = [
+  new winston.transports.Console({
+    format: winston.format.combine(
+      winston.format.colorize(),
+      winston.format.simple()
+    ),
+  }),
+];
+
+if (!isServerlessProduction) {
+  fs.mkdirSync(logsDirectory, { recursive: true });
+  transports.push(
+    new winston.transports.File({
+      filename: path.join(logsDirectory, 'error.log'),
+      level: 'error',
+    }),
+    new winston.transports.File({
+      filename: path.join(logsDirectory, 'combined.log'),
+    })
+  );
+}
 
 const logger = winston.createLogger({
   level: process.env.NODE_ENV === 'production' ? 'warn' : 'debug',
@@ -11,16 +39,7 @@ const logger = winston.createLogger({
         : `${timestamp} [${level.toUpperCase()}]: ${message}`;
     })
   ),
-  transports: [
-    new winston.transports.Console({
-      format: winston.format.combine(
-        winston.format.colorize(),
-        winston.format.simple()
-      ),
-    }),
-    new winston.transports.File({ filename: 'logs/error.log', level: 'error' }),
-    new winston.transports.File({ filename: 'logs/combined.log' }),
-  ],
+  transports,
 });
 
 module.exports = logger;
